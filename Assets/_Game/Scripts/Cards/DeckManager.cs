@@ -21,7 +21,6 @@ public class DeckManager : MonoBehaviour
     private void Start()
     {
         InitializeDeck();
-        RefillDeck();
     }
 
     public void InitializeDeck()
@@ -63,6 +62,7 @@ public class DeckManager : MonoBehaviour
 
         if (drawPile.Count == 0)
         {
+            Debug.LogWarning("No cards available in the deck.");
             return null;
         }
 
@@ -92,7 +92,8 @@ public class DeckManager : MonoBehaviour
         }
         drawPile.AddRange(discardPile);
         discardPile.Clear();
-        Debug.Log("Card deck redill");
+        ShuffleDeck();
+        Debug.Log("Deck refilled.");
     }
     public int DrawPileCount => drawPile.Count;
     public int DiscardPileCount => discardPile.Count;

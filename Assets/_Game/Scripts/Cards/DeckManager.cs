@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class DeckManager : MonoBehaviour
 {
-    
+
 
     [Header("Deck configuration")]
     [SerializeField]
@@ -59,6 +59,10 @@ public class DeckManager : MonoBehaviour
         if (drawPile.Count == 0)
         {
             RefillDeck();
+        }
+
+        if (drawPile.Count == 0)
+        {
             return null;
         }
 

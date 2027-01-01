@@ -21,8 +21,7 @@ public class DeckManager : MonoBehaviour
     private void Start()
     {
         InitializeDeck();
-        DiscardCard(DrawCard());
-        RfillDeck();
+        RefillDeck();
     }
 
     public void InitializeDeck()
@@ -59,6 +58,7 @@ public class DeckManager : MonoBehaviour
     {
         if (drawPile.Count == 0)
         {
+            RefillDeck();
             return null;
         }
 
@@ -80,26 +80,17 @@ public class DeckManager : MonoBehaviour
         Debug.Log($"Card {card.CardName} added to discard pile. Count: {discardPile.Count}");
     }
 
-    private void RfillDeck()
+    private void RefillDeck()
     {
-        if (drawPile.Count > 0 && discardPile.Count == 0)
+        if (drawPile.Count > 0 || discardPile.Count == 0)
         {
             return;
         }
-        foreach (CardData card in discardPile)
-        {
-            if (card == null)
-            {
-                continue;
-            }
-
-            drawPile.Add((CardData)card);
-        }
-
+        drawPile.AddRange(discardPile);
         discardPile.Clear();
         Debug.Log("Card deck redill");
     }
-    public int DravPileCount => drawPile.Count;
+    public int DrawPileCount => drawPile.Count;
     public int DiscardPileCount => discardPile.Count;
-    public bool IsDeckEmpry => drawPile.Count == 0;
+    public bool IsDeckEmpty => drawPile.Count == 0;
 }
